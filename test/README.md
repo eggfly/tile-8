@@ -1,47 +1,13 @@
-# Sample testbench for a Tiny Tapeout project
+# Solo 引脚级测试
 
-This is a sample testbench for a Tiny Tapeout project. It uses [cocotb](https://docs.cocotb.org/en/stable/) to drive the DUT and check the outputs.
-See below to get started or for more information, check the [website](https://tinytapeout.com/hdl/testing/).
-
-## Setting up
-
-1. Edit [Makefile](Makefile) and modify `PROJECT_SOURCES` to point to your Verilog files.
-2. Edit [tb.v](tb.v) and replace `tt_um_example` with your module name.
-
-## How to run
-
-To run the RTL simulation:
+使用 Python 3.11、Icarus Verilog 和本目录的依赖。
 
 ```sh
-make -B
+python -m pip install -r requirements.txt
+make clean && make
+python -m cocotb_tools.check_results results.xml
 ```
 
-To run gatelevel simulation, first harden your project and copy `../runs/wokwi/results/final/verilog/gl/{your_module_name}.v` to `gate_level_netlist.v`.
+门级测试使用同一测试台。将官方 GDS 工作流的 tt_submission 中的顶层 Verilog 复制为本目录下的 `gate_level_netlist.v`，设置 `PDK_ROOT` 和 `PDK=ihp-sg13cmos5l` 后运行 `make clean && make GATES=yes` 并检查 results.xml。
 
-Then run:
-
-```sh
-make -B GATES=yes
-```
-
-If you wish to save the waveform in VCD format instead of FST format, edit tb.v to use `$dumpfile("tb.vcd");` and then run:
-
-```sh
-make -B FST=
-```
-
-This will generate `tb.vcd` instead of `tb.fst`.
-
-## How to view the waveform file
-
-Using GTKWave
-
-```sh
-gtkwave tb.fst tb.gtkw
-```
-
-Using Surfer
-
-```sh
-surfer tb.fst
-```
+测试台从引脚模拟 23LC1024 的四线顺序读写，检查总线方向和事务长度。微程序从 SRAM 取指，诊断程序检查键码 4、画出单个逻辑像素并设置声音计时器。对照一个完整显示帧的 420,000 个时钟周期，检查同步、消隐、放大后的 8×8 色块、声音引脚翻转及复位和去选时的高阻状态。

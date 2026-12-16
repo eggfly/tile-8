@@ -10,7 +10,7 @@ PROJECT_SOURCES = project.v
 
 ifneq ($(GATES),yes)
 
-# RTL simulation:
+# RTL simulation uses the source that tools/map.sh maps for the GDS flow.
 SIM_BUILD				= sim_build/rtl
 VERILOG_SOURCES += $(addprefix $(SRC_DIR)/,$(PROJECT_SOURCES))
 
