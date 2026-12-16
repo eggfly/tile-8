@@ -1,0 +1,12 @@
+strash
+&get -n
+&fraig -x
+&put
+scorr
+dc2
+strash
+&get -n
+&dch -f
+&nf -R 1000
+&put
+mfs3 -ae

@@ -1,47 +1,35 @@
-# Sample testbench for a Tiny Tapeout project
+# Solo pin-level tests
 
-This is a sample testbench for a Tiny Tapeout project. It uses [cocotb](https://docs.cocotb.org/en/stable/) to drive the DUT and check the outputs.
-See below to get started or for more information, check the [website](https://tinytapeout.com/hdl/testing/).
-
-## Setting up
-
-1. Edit [Makefile](Makefile) and modify `PROJECT_SOURCES` to point to your Verilog files.
-2. Edit [tb.v](tb.v) and replace `tt_um_example` with your module name.
-
-## How to run
-
-To run the RTL simulation:
+Use Python 3.11 and Icarus Verilog. Run the following commands from the
+`test` directory.
 
 ```sh
-make -B
+python -m pip install -r requirements.txt
+make clean && make
+python -m cocotb_tools.check_results results.xml
 ```
 
-To run gatelevel simulation, first harden your project and copy `../runs/wokwi/results/final/verilog/gl/{your_module_name}.v` to `gate_level_netlist.v`.
+## Gate-level simulation
 
-Then run:
+Copy the top-level Verilog file from the GDS workflow's `tt_submission`
+artifact to `test/gate_level_netlist.v`. Set `PDK_ROOT` to the directory
+containing `ihp-sg13cmos5l`, then run the same testbench against the
+routed design.
 
 ```sh
-make -B GATES=yes
+export PDK=ihp-sg13cmos5l
+make clean && make GATES=yes
+python -m cocotb_tools.check_results results.xml
 ```
 
-If you wish to save the waveform in VCD format instead of FST format, edit tb.v to use `$dumpfile("tb.vcd");` and then run:
+## What the test checks
 
-```sh
-make -B FST=
-```
+The testbench models sequential four-lane reads and writes to the
+23LC1024 at the pins. It checks bus direction and transaction lengths.
+The chip fetches microcode from SRAM and runs a diagnostic that checks
+key 4, draws one logical pixel and sets the sound timer.
 
-This will generate `tb.vcd` instead of `tb.fst`.
-
-## How to view the waveform file
-
-Using GTKWave
-
-```sh
-gtkwave tb.fst tb.gtkw
-```
-
-Using Surfer
-
-```sh
-surfer tb.fst
-```
+Over 420,000 clock cycles, the test checks one full VGA frame, including
+sync, blanking and the scaled 8x8 pixel block. It also checks audio
+transitions and verifies that the bidirectional pins enter the high-impedance
+state during reset and when the design is deselected.

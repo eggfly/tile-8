@@ -1,42 +1,52 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
+# Solo
 
-# Tiny Tapeout Verilog Project Template
+Solo is a game console that fits in one 1x1 tile on Tiny Tapeout IHP27a.
+It runs CHIP-8, SUPER-CHIP and XO-CHIP programs using one external
+23LC1024 SRAM. The chip drives a four-color VGA display and a one-bit
+audio output. The SRAM needs a fresh image at power-up. The design has
+been tested in simulation and still needs hardware validation.
 
-- [Read the documentation for project](docs/info.md)
+[Pinout and startup](docs/info.md) | [Simulation](test/README.md) |
+[RTL](src/project.v) | [Microcode](firmware.py)
 
-## What is Tiny Tapeout?
+## Build the chip
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+The functional tests compile `src/project.v`. The GDS workflow reads
+`src/solo_sg13cmos5l.v` through `info.yaml`. This clock-gated netlist
+uses IHP SG13CMOS5L standard cells mapped from the same RTL. Compile
+only one of these files at a time because both define the same top module.
 
-To learn more and get started, visit https://tinytapeout.com.
+Set `PDK_ROOT` to the directory containing `ihp-sg13cmos5l`. The reference
+mapping used Yosys 0.53 (`53c22ab7c`) and IHP-Open-PDK `04d45a1`.
+The script uses `yowasp-yosys` by default. Set `YOSYS` to override it.
 
-## Set up your Verilog project
+- Run `tools/map.sh --check` to reproduce the netlist and compare it byte for byte.
+- After editing the RTL, run `tools/map.sh` and commit the updated netlist with it.
 
-1. Add your Verilog files to the `src` folder.
-2. Edit the [info.yaml](info.yaml) and update information about your project, paying special attention to the `source_files` and `top_module` properties. If you are upgrading an existing Tiny Tapeout project, check out our [online info.yaml migration tool](https://tinytapeout.github.io/tt-yaml-upgrade-tool/).
-3. Edit [docs/info.md](docs/info.md) and add a description of your project.
-4. Adapt the testbench to your design. See [test/README.md](test/README.md) for more information.
+## Load a program
 
-The GitHub action will automatically build the ASIC files using [LibreLane](https://www.zerotoasiccourse.com/terminology/librelane/).
+Run these commands from the repository root with your own ROM and font file.
 
-## Enable GitHub actions to build the results page
+```sh
+python3 firmware.py
+python3 loader/image.py game.ch8 game.bin --font font.bin --ticks 15
+python3 loader/test.py
+```
 
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
+The first command creates a 128 KiB boot image. The second adds the ROM
+and a font file containing 80 bytes of small glyphs followed by 160 bytes
+of large glyphs. The program starts at `0x200`, the two display planes at
+`0x10000` and the microcode at `0x1E000`.
 
-## Resources
+The last command checks the loading sequence with a mock SRAM.
+`loader/preload.py` uses a MicroPython-style SPI interface. Configure the
+pins and the bus release callback for your board. The repository omits
+third-party games, the PDK and local build artifacts.
 
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-- [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
+## Performance limits
 
-## What next?
-
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+At 25.2 MHz, VGA refreshes at 60 Hz. Instruction fetches, display data and
+audio share the serial bus. Complex updates can take more than one video
+frame, slowing the game and its timers. The tests cover startup, key input,
+drawing, output signals and SRAM transfers. Full gameplay and board timing
+still need separate testing.
