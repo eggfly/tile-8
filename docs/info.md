@@ -1,6 +1,8 @@
 ## How it works
 
-Solo is a single-tile CHIP-8, SUPER-CHIP and XO-CHIP engine. The hardware
+TILE-8 is a fantasy console implemented in silicon. Its first chip,
+codenamed Solo, runs CHIP-8, SUPER-CHIP and XO-CHIP games on one Tiny
+Tapeout tile. The hardware
 fetches game instructions and executes a shared microprogram. A single
 23LC1024 serial SRAM holds the microprogram, game, registers, stack, two
 display planes and audio pattern. No external processor is needed to draw

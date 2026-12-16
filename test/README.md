@@ -1,4 +1,4 @@
-# Solo 引脚级测试
+# TILE-8 引脚级测试
 
 使用 Python 3.11、Icarus Verilog 和本目录的依赖。
 
