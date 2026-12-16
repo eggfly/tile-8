@@ -1,7 +1,7 @@
 `default_nettype none
 // 25.2 MHz. The only external memory is a 23LC1024 preset to sequential SQI mode.
 // UI7 = key held, UI6 = key event, UI[3:0] = key code. Reset releases the bus.
-module tt_um_eggfly_xo(input wire clk,rst_n,ena,input wire [7:0] ui_in,uio_in,
+module tt_um_eggfly_tile8(input wire clk,rst_n,ena,input wire [7:0] ui_in,uio_in,
  output wire [7:0] uo_out,uio_out,uio_oe
 `ifdef PROBE
  ,output wire [11:0] ip,output wire [7:0] accum,output wire retired,halted

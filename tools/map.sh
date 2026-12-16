@@ -7,8 +7,8 @@ mkdir -p work
 "${YOSYS:-yowasp-yosys}" -Q -p "
   read_liberty -lib -ignore_miss_func \"$lib\"
   read_verilog -sv src/project.v
-  hierarchy -check -top tt_um_eggfly_xo
-  synth -flatten -noabc -top tt_um_eggfly_xo
+  hierarchy -check -top tt_um_eggfly_tile8
+  synth -flatten -noabc -top tt_um_eggfly_tile8
   read_liberty -lib -ignore_miss_func -overwrite \"$lib\"
   clockgate -pos sg13cmos5l_lgcp_1 GATE:CLK:GCLK -min_net_size 3
   dfflibmap -liberty \"$lib\"
