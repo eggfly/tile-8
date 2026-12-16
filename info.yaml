@@ -1,6 +1,6 @@
 # Tiny Tapeout project information
 project:
-  title: "Solo - CHIP-8 game engine"
+  title: "TILE-8 - CHIP-8 game console"
   author: "eggfly"
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description: "CHIP-8, SUPER-CHIP and XO-CHIP engine with VGA, one-bit audio and external SQI SRAM"
@@ -17,7 +17,7 @@ project:
   # Source files must be in ./src and you must list each source file separately, one per line.
   # tools/map.sh generates this from the RTL used by test/Makefile.
   source_files:
-    - "solo_sg13cmos5l.v"
+    - "tile8_sg13cmos5l.v"
 
 # The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
 # This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).

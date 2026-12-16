@@ -1,18 +1,21 @@
-# Solo
+# TILE-8
 
-Solo is a game console that fits in one 1x1 tile on Tiny Tapeout IHP27a.
+**One tile. One game console.**
+
+TILE-8 is a fantasy console implemented in silicon. Its first chip,
+codenamed Solo, fits in one 1x1 tile on Tiny Tapeout IHP27a.
 It runs CHIP-8, SUPER-CHIP and XO-CHIP programs using one external
 23LC1024 SRAM. The chip drives a four-color VGA display and a one-bit
 audio output. The SRAM needs a fresh image at power-up. The design has
 been tested in simulation and still needs hardware validation.
 
-[Pinout and startup](docs/info.md) | [Simulation](test/README.md) |
+[3D layout](https://eggfly.github.io/tile-8/) | [Pinout and startup](docs/info.md) | [Simulation](test/README.md) |
 [RTL](src/project.v) | [Microcode](firmware.py)
 
 ## Build the chip
 
 The functional tests compile `src/project.v`. The GDS workflow reads
-`src/solo_sg13cmos5l.v` through `info.yaml`. This clock-gated netlist
+`src/tile8_sg13cmos5l.v` through `info.yaml`. This clock-gated netlist
 uses IHP SG13CMOS5L standard cells mapped from the same RTL. Compile
 only one of these files at a time because both define the same top module.
 

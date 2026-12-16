@@ -19,10 +19,10 @@ mkdir -p work
   stat -liberty \"$lib\"
   hilomap -singleton -hicell sg13cmos5l_tiehi L_HI -locell sg13cmos5l_tielo L_LO
   opt_clean
-  write_verilog -noattr -noexpr work/solo_sg13cmos5l.v
+  write_verilog -noattr -noexpr work/tile8_sg13cmos5l.v
 "
 if [[ ${1:-} == --check ]]; then
-  cmp work/solo_sg13cmos5l.v src/solo_sg13cmos5l.v
+  cmp work/tile8_sg13cmos5l.v src/tile8_sg13cmos5l.v
 else
-  cp work/solo_sg13cmos5l.v src/solo_sg13cmos5l.v
+  cp work/tile8_sg13cmos5l.v src/tile8_sg13cmos5l.v
 fi

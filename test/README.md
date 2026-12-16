@@ -1,4 +1,4 @@
-# Solo pin-level tests
+# TILE-8 pin-level tests
 
 Use Python 3.11 and Icarus Verilog. Run the following commands from the
 `test` directory.
